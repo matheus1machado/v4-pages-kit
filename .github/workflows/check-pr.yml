@@ -1,0 +1,27 @@
+name: Check PR — Client Leak Guard & Estrutura
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  audit-community:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bloquear arquivos de projetos/ no PR
+        run: |
+          if git ls-files | grep -E '^projetos/[^.]'; then
+            echo "ERRO: Arquivos de projetos/ de clientes não podem subir para o repositório comunitário."
+            exit 1
+          fi
+
+      - name: Rodar Client Leak Guard (modo comunitário)
+        run: node tools/check-client-leak.mjs --community

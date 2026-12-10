@@ -1,0 +1,41 @@
+<!-- ==========================================================================
+     V4 Pages Kit — Banner de Cookies LGPD / Guia ANPD (Consentimento Livre)
+     Oferece sempre 2 opções equivalentes: Aceitar tudo | Apenas obrigatórios
+     ========================================================================== -->
+<aside
+  id="v4-cookie-banner"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Preferências de cookies"
+  hidden
+  style="position:fixed;inset:auto 16px 16px;max-width:560px;z-index:9999;padding:16px 20px;background:var(--surface,#111419);color:var(--text-primary,#f4f4f5);border:1px solid var(--border-subtle,rgba(255,255,255,.12));box-shadow:0 2px 6px rgba(0,0,0,.22),0 12px 28px rgba(0,0,0,.38);font-size:14px;line-height:1.5;"
+>
+  <p style="margin:0 0 12px;">
+    Utilizamos cookies essenciais para o funcionamento do site e cookies opcionais para análise e personalização.
+    Consulte nossa <a href="#privacidade" style="color:inherit;text-decoration:underline;">Política de Privacidade</a>.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+    <button type="button" data-cookie-choice="essential" class="btn" style="background:transparent;color:inherit;border:1px solid currentColor;">
+      Apenas obrigatórios
+    </button>
+    <button type="button" data-cookie-choice="all" class="btn" style="background:var(--accent,#0f766e);color:var(--accent-foreground,#fff);border:0;">
+      Aceitar tudo
+    </button>
+  </div>
+</aside>
+<script>
+  (function () {
+    var KEY = 'v4_cookie_consent_v1';
+    var banner = document.getElementById('v4-cookie-banner');
+    if (!banner) return;
+    if (!localStorage.getItem(KEY)) banner.hidden = false;
+    banner.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cookie-choice]');
+      if (!btn) return;
+      var choice = btn.getAttribute('data-cookie-choice');
+      localStorage.setItem(KEY, JSON.stringify({ choice: choice, updatedAt: new Date().toISOString() }));
+      banner.hidden = true;
+      window.dispatchEvent(new CustomEvent('v4:cookie-consent', { detail: { choice: choice } }));
+    });
+  })();
+</script>

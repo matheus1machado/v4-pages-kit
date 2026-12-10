@@ -1,0 +1,19 @@
+# Projetos isolados de clientes (NUNCA sobem para o Git comunitário)
+projetos/*
+!projetos/.gitkeep
+
+# Projetos legados locais na raiz (proteção extra)
+lp-*/
+*.zip
+DESIGN.md
+
+# Pacotes gerados localmente (ex.: ChatGPT Web)
+dist/
+
+# Segredos, variáveis e lixo de sistema
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

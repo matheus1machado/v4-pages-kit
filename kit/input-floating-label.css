@@ -1,0 +1,55 @@
+/* ==========================================================================
+   V4 Pages Kit — Input Tonal com Floating Label + Linha Central Crescente
+   Use placeholder=" " no <input> para :not(:placeholder-shown) funcionar.
+   ========================================================================== */
+
+.v4-field {
+  position: relative;
+  background: var(--field-bg, #e2e2e9);
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -1px 0 var(--field-border, #44474e);
+}
+
+.v4-field input {
+  width: 100%;
+  padding: 24px 16px 8px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+
+.v4-field label {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  color: var(--field-label, #44474e);
+  font-size: 16px;
+  pointer-events: none;
+  transition: translate 0.2s, font-size 0.2s, color 0.2s;
+}
+
+.v4-field:focus-within label,
+.v4-field:has(input:not(:placeholder-shown)) label {
+  translate: 0 -10px;
+  font-size: 12px;
+}
+
+.v4-field:focus-within label {
+  color: var(--accent, #415f91);
+}
+
+.v4-field::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent, #415f91);
+  scale: 0 1;
+  transform-origin: center;
+  transition: scale 0.25s;
+}
+
+.v4-field:focus-within::after {
+  scale: 1;
+}

@@ -1,0 +1,57 @@
+/* ==========================================================================
+   V4 Pages Kit — Checkbox Animado Estilo Material (SVG + :has(:checked), Zero JS)
+   ========================================================================== */
+
+.v4-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.v4-checkbox-label .cb {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-strong, currentColor);
+  border-radius: 4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.v4-checkbox-label .cb::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.28s ease, scale 0.28s ease;
+}
+
+.v4-checkbox-label:active .cb::before {
+  opacity: 0.14;
+  scale: 1;
+}
+
+.v4-checkbox-label .cb svg path {
+  stroke: var(--accent-foreground, #ffffff);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.3s 0.1s;
+}
+
+.v4-checkbox-label:has(:checked) .cb {
+  background: var(--accent, #0f766e);
+  border-color: var(--accent, #0f766e);
+}
+
+.v4-checkbox-label:has(:checked) .cb svg path {
+  stroke-dashoffset: 0;
+}

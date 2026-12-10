@@ -1,0 +1,30 @@
+/* ==========================================================================
+   V4 Pages Kit — Header Colapsável com scroll-timeline (Zero JS / Off Main Thread)
+   ========================================================================== */
+
+.scroller {
+  overflow-y: auto;
+  scroll-timeline-name: --page;
+}
+
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 152px;
+  display: grid;
+  align-content: end;
+  padding: 16px;
+  font-size: 32px;
+  animation: v4-header-collapse linear both;
+  animation-timeline: --page;
+  animation-range: 0 100px;
+}
+
+@keyframes v4-header-collapse {
+  to {
+    height: 64px;
+    font-size: 22px;
+    background: var(--surface, #e9eef6);
+  }
+}

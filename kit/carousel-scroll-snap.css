@@ -1,0 +1,36 @@
+/* ==========================================================================
+   V4 Pages Kit — Carrossel Horizontal Scroll-Driven (scroll-snap + view(inline))
+   ========================================================================== */
+
+.v4-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.v4-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.v4-carousel .item {
+  flex: none;
+  width: 60%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--carousel-radius, 20px);
+  scroll-snap-align: center;
+  animation: v4-carousel-focus linear both;
+  animation-timeline: view(inline);
+}
+
+@keyframes v4-carousel-focus {
+  0%, 100% {
+    scale: 0.85;
+    opacity: 0.5;
+  }
+  30%, 70% {
+    scale: 1;
+    opacity: 1;
+  }
+}

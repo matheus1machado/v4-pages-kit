@@ -1,0 +1,23 @@
+/* ==========================================================================
+   V4 Pages Kit — Alinhamento Óptico de Ícones em Texto Multilinha
+   Nunca usar align-items: center em toasts/alertas com texto de 2+ linhas.
+   ========================================================================== */
+
+.v4-icon-box {
+  --py: 0.75em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+
+  display: flex;
+  align-items: start;
+  gap: var(--px);
+  padding: var(--py) var(--px);
+}
+
+.v4-icon-box .icon {
+  --size: 1.25em;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  margin-block: calc((1lh - var(--size)) / 2);
+  margin-inline: calc((1cap - var(--size)) / 2);
+}
