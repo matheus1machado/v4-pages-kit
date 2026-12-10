@@ -47,11 +47,16 @@ const TARGETS = [
 
 function linkSkill(target) {
   fs.mkdirSync(target.skillsRoot, { recursive: true });
-  if (fs.existsSync(target.dest)) {
-    const stat = fs.lstatSync(target.dest);
+  let stat = null;
+  try {
+    stat = fs.lstatSync(target.dest);
+  } catch {
+    stat = null;
+  }
+  if (stat) {
     if (stat.isSymbolicLink()) {
       const current = path.resolve(fs.readlinkSync(target.dest));
-      if (current.toLowerCase() === SKILL_SRC.toLowerCase()) {
+      if (current.toLowerCase() === SKILL_SRC.toLowerCase() && fs.existsSync(target.dest)) {
         console.log(`  [OK] ${target.name}: symlink já apontando para ${SKILL_SRC}`);
         return;
       }
